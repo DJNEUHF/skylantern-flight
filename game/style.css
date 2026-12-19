@@ -1,0 +1,82 @@
+/* SKYLANTERN presentation shell.
+   The game itself is drawn entirely on the canvas; this sheet only
+   centres the fixed 1280x720 stage and keeps the page quiet. */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 640px at 50% 18%, #2a2350 0%, #141126 55%, #070612 100%);
+  color: #e8ecf2;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 18px;
+  overflow: hidden;
+}
+
+#stage {
+  position: relative;
+  width: min(1280px, 100vw - 36px);
+  aspect-ratio: 16 / 9;
+}
+
+canvas#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: #1b2a52;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(95, 240, 255, 0.16),
+    0 0 44px rgba(242, 145, 90, 0.14);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  background: linear-gradient(180deg, #1b2a52, #7a4b8c 55%, #f2915a);
+  border-radius: 10px;
+}
+
+#fallback[hidden] {
+  display: none;
+}
+
+#fallback h1 {
+  margin: 0;
+  letter-spacing: 0.34em;
+  text-indent: 0.34em;
+  text-shadow: 0 0 24px rgba(255, 210, 127, 0.8);
+}
+
+#fallback p {
+  margin: 0;
+  opacity: 0.88;
+}
+
+@media (max-aspect-ratio: 16 / 9) {
+  #stage {
+    width: calc(100vw - 24px);
+  }
+  body {
+    padding: 12px;
+  }
+}
